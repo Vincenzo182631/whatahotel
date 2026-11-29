@@ -14,7 +14,14 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          // The tool is embedded on whatahotel.com and lorrainetravel.com, so
+          // allow framing by those sites only (X-Frame-Options can't list
+          // other sites, and SAMEORIGIN broke the whatahotel.com embed).
+          {
+            key: "Content-Security-Policy",
+            value:
+              "frame-ancestors 'self' https://whatahotel.com https://*.whatahotel.com https://lorrainetravel.com https://*.lorrainetravel.com",
+          },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           // The voice advisor needs the microphone; nothing uses the camera.
           { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=(self)" },
