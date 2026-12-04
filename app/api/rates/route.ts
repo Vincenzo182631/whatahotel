@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { hotelDetailsService } from "@/lib/services";
-import { getLiveRates } from "@/lib/services/live-rates";
+import { getLiveRatesResult, type LiveRatesStatus } from "@/lib/services/live-rates";
 
 export const runtime = "nodejs";
 
@@ -8,8 +8,11 @@ export const runtime = "nodejs";
  * GET /api/rates?id=<hotel-slug>&checkIn=YYYY-MM-DD&checkOut=YYYY-MM-DD[&guests=2]
  *
  * Returns real, date-specific room rates + advisor perks fetched live from the
- * WhataHotel booking page. Falls back to an estimate (starting rate × nights)
- * when the live page can't be reached, so the UI always has something to show.
+ * WhataHotel booking page. When there is no rate, `availability` says why:
+ *   "available" – rooms returned (live: true)
+ *   "sold_out"  – the source answered and has no rooms for these dates
+ *   "unknown"   – the lookup failed after retries; try again or check the site
+ * A failed lookup is never cached, so callers can safely retry it.
  */
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -36,13 +39,17 @@ export async function GET(req: Request) {
   }
 
   // Try live rates from the source.
+  let status: LiveRatesStatus = "error";
   if (sourceHotelId) {
-    const live = await getLiveRates({ sourceHotelId, checkIn, checkOut, guests });
+    const result = await getLiveRatesResult({ sourceHotelId, checkIn, checkOut, guests });
+    status = result.status;
+    const live = result.data;
     if (live) {
       return NextResponse.json({
         id,
         name: hotel?.name ?? "",
         live: true,
+        availability: "available",
         checkIn,
         checkOut,
         nights: live.nights,
@@ -55,12 +62,15 @@ export async function GET(req: Request) {
     }
   }
 
-  // No live rate available for these dates — never show an estimated/synthetic
-  // price. Return no price; the UI shows "Rate on request".
+  // No live rate for these dates — never show an estimated/synthetic price.
+  // Say whether it is a real sell-out or a failed lookup, and keep failures out
+  // of any HTTP cache so a retry reaches the source again.
+  const availability = status === "sold_out" ? "sold_out" : "unknown";
   return NextResponse.json({
     id,
     name: hotel?.name ?? "",
     live: false,
+    availability,
     checkIn,
     checkOut,
     nights,
@@ -69,7 +79,7 @@ export async function GET(req: Request) {
     total: 0,
     rooms: [],
     perks: hotel?.perks ?? [],
-  });
+  }, availability === "unknown" ? { headers: { "Cache-Control": "no-store" } } : undefined);
 }
 
 function nightsBetween(checkIn: string, checkOut: string): number {
