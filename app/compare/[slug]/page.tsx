@@ -23,10 +23,15 @@ import type { Hotel } from "@/lib/services/types";
 const list = (xs: string[]) =>
   xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
 
-// Live hotel info (dining, amenities, nearby, coordinates) is fetched per
-// request, like the hotel pages; the catalogue facts render even without it.
-export const dynamic = "force-dynamic";
+// Built on first visit, then served from Vercel's cache and refreshed in the
+// background at most once an hour (it used to rebuild on every visit, including
+// every crawler hit). Live hotel info (dining, amenities, nearby, coordinates)
+// is folded in at build time; dated prices load in the browser (LiveRateDuel).
+export const revalidate = 3600;
 export const maxDuration = 30;
+export function generateStaticParams() {
+  return []; // build each pair on demand rather than all 224 at deploy time
+}
 
 type Params = { params: Promise<{ slug: string }> };
 
