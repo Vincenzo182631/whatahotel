@@ -5,6 +5,7 @@ import {
   getLiveHotel,
   type LiveHotel,
 } from "@/lib/services/live-rates";
+import { cachedJson } from "@/lib/http/cdn-cache";
 
 export const runtime = "nodejs";
 
@@ -40,16 +41,21 @@ export async function GET(req: Request) {
           },
         ]
       : [];
-    return NextResponse.json({ mode: "id", id, hotels });
+    // Hotel identity changes rarely: cache a found hotel for an hour.
+    return hotels.length ? cachedJson({ mode: "id", id, hotels }, 3600) : NextResponse.json({ mode: "id", id, hotels });
   }
 
   if (city && checkIn && checkOut) {
     const hotels = await getCityHotels({ city, checkIn, checkOut, guests });
-    return NextResponse.json({ mode: "city", city, hotels });
+    // Availability for a city + dates: 15 minutes at the CDN, so the compare
+    // wizard is instant for everyone after the first search.
+    return hotels.length
+      ? cachedJson({ mode: "city", city, hotels }, 900)
+      : NextResponse.json({ mode: "city", city, hotels });
   }
   if (q) {
     const hotels = await searchHotelsByName(q);
-    return NextResponse.json({ mode: "name", q, hotels });
+    return hotels.length ? cachedJson({ mode: "name", q, hotels }, 3600) : NextResponse.json({ mode: "name", q, hotels });
   }
   return NextResponse.json(
     { error: "Provide ?id=, ?city=&checkIn=&checkOut=, or ?q=" },
