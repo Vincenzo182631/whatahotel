@@ -1,3 +1,5 @@
+import http from "node:http";
+import https from "node:https";
 import type { AdvisorPerk, Hotel } from "./types";
 import type { HotelComparison, ComparisonRow } from "./recommendation-engine";
 import { hiResImage } from "./images";
@@ -94,16 +96,41 @@ interface WahRatesResponse {
   };
 }
 
-async function fetchJson(url: string): Promise<string> {
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT);
-  try {
-    const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.text();
-  } finally {
-    clearTimeout(t);
-  }
+/**
+ * GET the source's response body. Uses Node's own HTTP client rather than
+ * Next.js `fetch`: the comparison and hotel pages are cached (ISR), and Next
+ * fails such a page with a 500 ("changed from static to dynamic at runtime")
+ * when it makes a `cache: "no-store"` fetch while being built, yet without
+ * no-store Next would keep the source's answers in its own data cache, beyond
+ * the retry-a-miss rules above. This client is invisible to Next; the in-memory
+ * caches in this file are the only caching. Follows up to 3 redirects
+ * (whatahotel.com answers on www.).
+ */
+function fetchJson(url: string, redirects = 3): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const target = new URL(url);
+    const client = target.protocol === "http:" ? http : https;
+    const req = client.get(target, { timeout: FETCH_TIMEOUT }, (res) => {
+      const status = res.statusCode ?? 0;
+      if (status >= 300 && status < 400 && res.headers.location && redirects > 0) {
+        res.resume();
+        resolve(fetchJson(new URL(res.headers.location, target).toString(), redirects - 1));
+        return;
+      }
+      if (status < 200 || status >= 300) {
+        res.resume();
+        reject(new Error(`HTTP ${status}`));
+        return;
+      }
+      res.setEncoding("utf8");
+      let body = "";
+      res.on("data", (chunk: string) => (body += chunk));
+      res.on("end", () => resolve(body));
+      res.on("error", reject);
+    });
+    req.on("timeout", () => req.destroy(new Error("timeout")));
+    req.on("error", reject);
+  });
 }
 
 /**
