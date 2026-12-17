@@ -131,9 +131,29 @@ const cityQueue = makeQueue();
 const rateQueue = makeQueue();
 
 /**
+ * Why a live-rate lookup returned no price:
+ *  - "available": rooms came back (data is set)
+ *  - "sold_out":  the source answered normally but has no rooms for these dates
+ *  - "error":     the lookup failed (timeout, HTTP error, throttled/empty or
+ *                 malformed answer), so availability is unknown
+ */
+export type LiveRatesStatus = "available" | "sold_out" | "error";
+export interface LiveRatesResult {
+  status: LiveRatesStatus;
+  data: LiveRates | null;
+}
+
+/** Attempts for a lookup that returns no rooms (a stated sell-out is final at once). */
+const RATE_ATTEMPTS = 3;
+const RATE_BACKOFF_MS = [0, 400, 1200];
+/** A real sell-out is cached briefly so repeat views don't hammer the source. */
+const SOLD_OUT_TTL = 5 * 60 * 1000;
+const soldOutCache = new Map<string, number>();
+
+/**
  * Fetch live rates for a source hotel id and date range via the WhataHotel API.
- * Returns null (→ caller falls back to an estimate) when unconfigured or the API
- * has no availability.
+ * Returns null (→ caller shows "rate on request") when unconfigured, sold out or
+ * the lookup failed. Use getLiveRatesResult to tell those apart.
  */
 export async function getLiveRates(params: {
   sourceHotelId: string;
@@ -141,36 +161,60 @@ export async function getLiveRates(params: {
   checkOut: string;
   guests?: number;
 }): Promise<LiveRates | null> {
+  return (await getLiveRatesResult(params)).data;
+}
+
+/**
+ * Like getLiveRates, but says whether a missing rate is a real sell-out or a
+ * failed lookup. Failures and empty answers are retried (serialized through the rates queue, with
+ * backoff) because the source drops concurrent calls and sometimes answers
+ * empty for a hotel that has rooms. Only a real result or a real sell-out is
+ * cached; a failure is never cached, so the next view tries again.
+ */
+export async function getLiveRatesResult(params: {
+  sourceHotelId: string;
+  checkIn: string;
+  checkOut: string;
+  guests?: number;
+}): Promise<LiveRatesResult> {
   const { sourceHotelId, checkIn, checkOut, guests = 2 } = params;
   const nights = nightsBetween(checkIn, checkOut);
-  if (!API_KEY || !sourceHotelId || nights <= 0) return null;
+  if (!API_KEY || !sourceHotelId || nights <= 0) return { status: "error", data: null };
 
   const key = `${sourceHotelId}|${checkIn}|${checkOut}|${guests}`;
   const hit = cache.get(key);
-  if (hit && Date.now() - hit.ts < CACHE_TTL) return hit.data;
+  if (hit && Date.now() - hit.ts < CACHE_TTL) return { status: "available", data: hit.data };
+  const soldAt = soldOutCache.get(key);
+  if (soldAt && Date.now() - soldAt < SOLD_OUT_TTL) return { status: "sold_out", data: null };
 
-  // On the compare page 2–3 rate calls fire at once, and the source drops
-  // concurrent requests — a hotel that has rooms then showed "rate on request".
-  // Serialize the calls through the rates queue AND retry a transient miss once
-  // (short backoff) so a throttled call recovers; a genuinely unavailable hotel
-  // still returns null (only one extra fetch). Only a real result is cached.
-  let data: LiveRates | null = null;
-  for (let attempt = 0; attempt < 2 && !data; attempt++) {
-    if (attempt > 0) await new Promise((r) => setTimeout(r, 400));
-    data = await rateQueue(() => fetchLiveRatesOnce(sourceHotelId, checkIn, checkOut, guests, nights));
+  let result: LiveRatesResult = { status: "error", data: null };
+  for (let attempt = 0; attempt < RATE_ATTEMPTS; attempt++) {
+    if (RATE_BACKOFF_MS[attempt]) await new Promise((r) => setTimeout(r, RATE_BACKOFF_MS[attempt]));
+    const once = await rateQueue(() => fetchLiveRatesOnce(sourceHotelId, checkIn, checkOut, guests, nights));
+    result = { status: once.status, data: once.data };
+    // Stop on rooms, or on a sell-out the source states in words. An OK answer
+    // with an empty room list is asked again: the source sometimes sends one
+    // for a hotel that has rooms, so it only counts as sold out if it repeats.
+    if (once.status === "available" || once.stated) break;
   }
-  if (data) cache.set(key, { ts: Date.now(), data });
-  return data;
+  if (result.status === "available" && result.data) cache.set(key, { ts: Date.now(), data: result.data });
+  if (result.status === "sold_out") soldOutCache.set(key, Date.now());
+  return result;
 }
 
-/** One method=rates fetch + parse. Returns null on failure / no availability. */
+/** Status messages from the source that mean "no rooms for these dates". */
+const SOLD_OUT_MESSAGE = /no rooms|sold out|not available|no availability|unavailable/i;
+
+/** One method=rates fetch + parse: rooms, a real sell-out, or a failed lookup. */
 async function fetchLiveRatesOnce(
   sourceHotelId: string,
   checkIn: string,
   checkOut: string,
   guests: number,
   nights: number,
-): Promise<LiveRates | null> {
+): Promise<LiveRatesResult & { stated?: boolean }> {
+  const fail: LiveRatesResult = { status: "error", data: null };
+  const soldOut: LiveRatesResult = { status: "sold_out", data: null };
   const url =
     `${API_BASE}?method=rates&hotel=${encodeURIComponent(sourceHotelId)}` +
     `&guests=${guests}&checkIn=${checkIn}&checkOut=${checkOut}` +
@@ -179,7 +223,13 @@ async function fetchLiveRatesOnce(
     const text = await fetchJson(url);
     const json = parseWahJson<WahRatesResponse>(text);
     const wah = json.wahData;
-    if (!wah || wah.status?.code !== "200" || !Array.isArray(wah.rooms)) return null;
+    if (!wah || !wah.status) return fail;
+    if (wah.status.code !== "200") {
+      // A normal answer that says there are no rooms is a sell-out; anything
+      // else (throttled, server error) is a failure worth retrying.
+      return SOLD_OUT_MESSAGE.test(wah.status.message || "") ? { ...soldOut, stated: true } : fail;
+    }
+    if (!Array.isArray(wah.rooms)) return fail;
 
     // De-duplicate by room name, keeping the cheapest rate for each.
     const byName = new Map<string, LiveRoom>();
@@ -207,9 +257,10 @@ async function fetchLiveRatesOnce(
     }
 
     const rooms = [...byName.values()].sort((a, b) => a.nightly - b.nightly);
-    if (rooms.length === 0) return null;
+    // An OK answer with no priced rooms: the hotel has nothing for these dates.
+    if (rooms.length === 0) return soldOut;
 
-    return {
+    const data: LiveRates = {
       live: true,
       hotelId: sourceHotelId,
       checkIn,
@@ -220,8 +271,9 @@ async function fetchLiveRatesOnce(
       rooms,
       perks: [], // perks come from the enriched dataset (hotel.perks)
     };
+    return { status: "available", data };
   } catch {
-    return null;
+    return fail;
   }
 }
 
