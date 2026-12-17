@@ -12,19 +12,7 @@ import { SESSION_COOKIE, verifySession } from "@/lib/auth/jwt";
  * users are bounced away from /login and /signup.
  */
 export async function middleware(req: NextRequest) {
-  const { pathname, searchParams } = req.nextUrl;
-
-  // Hotel pages: /stay/<id> is cached; a dated view (?checkIn=&checkOut=) is
-  // rendered live by /stay/<id>/dated. The address bar keeps the normal URL.
-  const stay = pathname.match(/^\/stay\/([^/]+)\/?$/);
-  if (stay) {
-    if (searchParams.get("checkIn") && searchParams.get("checkOut")) {
-      const url = req.nextUrl.clone();
-      url.pathname = `/stay/${stay[1]}/dated`;
-      return NextResponse.rewrite(url);
-    }
-    return NextResponse.next();
-  }
+  const { pathname } = req.nextUrl;
 
   if (pathname.startsWith("/compare/")) {
     const parts = pathname.slice("/compare/".length).split("-vs-");
@@ -60,12 +48,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    "/dashboard/:path*",
-    "/login",
-    "/signup",
-    "/compare/:path+",
-    // Only dated hotel URLs need the middleware; plain ones skip it entirely.
-    { source: "/stay/:id", has: [{ type: "query", key: "checkIn" }] },
-  ],
+  matcher: ["/dashboard/:path*", "/login", "/signup", "/compare/:path+"],
 };

@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { hotelDetailsService } from "@/lib/services";
 import { getLiveRates } from "@/lib/services/live-rates";
-import { cachedJson } from "@/lib/http/cdn-cache";
 
 export const runtime = "nodejs";
 
@@ -40,10 +39,7 @@ export async function GET(req: Request) {
   if (sourceHotelId) {
     const live = await getLiveRates({ sourceHotelId, checkIn, checkOut, guests });
     if (live) {
-      // A real dated rate: 10 minutes at the CDN (rates move, but not by the
-      // minute). "No rate" answers below are never cached, so a dropped request
-      // is retried live.
-      return cachedJson({
+      return NextResponse.json({
         id,
         name: hotel?.name ?? "",
         live: true,
@@ -55,7 +51,7 @@ export async function GET(req: Request) {
         total: live.rooms[0]?.total ?? live.entryNightly * live.nights,
         rooms: live.rooms,
         perks: live.perks.length ? live.perks : (hotel?.perks ?? []),
-      }, 600);
+      });
     }
   }
 

@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { hotelDetailsService } from "@/lib/services";
 import { getCityRates } from "@/lib/services/live-rates";
-import { cachedJson } from "@/lib/http/cdn-cache";
 
 export const runtime = "nodejs";
 
@@ -31,5 +30,5 @@ export async function GET(req: Request) {
     const slug = bySource.get(r.hotelId);
     if (slug) rates[slug] = entry;
   }
-  return cachedJson({ rates }, 900);
+  return NextResponse.json({ rates });
 }
