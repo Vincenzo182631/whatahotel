@@ -122,7 +122,7 @@ export default async function HotelVsPage({ params }: Params) {
     },
     {
       label: "Typical starting rate",
-      cell: (s) => (s.hotel.startingRate > 0 ? `from ${money(s.hotel.startingRate)} / night` : "On request"),
+      cell: (s) => (s.hotel.startingRate > 0 ? `from ${money(s.hotel.startingRate)} / night` : "Rate on request"),
     },
     {
       label: "Exclusive perks",

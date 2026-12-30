@@ -843,7 +843,8 @@ export function applyIntentRanking(
   if (intent.priceSort === "cheapest" && !anchor) {
     return [...pool]
       .sort(
-        (a, b) => (a.startingRate ?? Infinity) - (b.startingRate ?? Infinity) || b.matchScore - a.matchScore,
+        // No known rate (0, "Rate on request") is not "cheap": it sorts last.
+        (a, b) => (a.startingRate || Infinity) - (b.startingRate || Infinity) || b.matchScore - a.matchScore,
       )
       .slice(0, limit)
       .map((r, i) => ({ ...r, rank: i + 1 }));
@@ -869,7 +870,7 @@ export function applyIntentRanking(
       }
     }
     let priceScore = 0;
-    if (priceWeight && typeof r.startingRate === "number" && maxR > minR) {
+    if (priceWeight && typeof r.startingRate === "number" && r.startingRate > 0 && maxR > minR) {
       const norm = (r.startingRate - minR) / (maxR - minR);
       priceScore = intent.priceSort === "cheapest" ? priceWeight * (1 - norm) : priceWeight * norm;
     }

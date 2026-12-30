@@ -1647,7 +1647,10 @@
     ],
     "amenities": [
       "breakfast"
-    ]
+    ],
+    "startingRate": 394,
+    "localRate": 1450,
+    "localCurrency": "AED"
   },
   "1683": {
     "perks": [
@@ -2970,7 +2973,10 @@
     ],
     "amenities": [
       "breakfast"
-    ]
+    ],
+    "startingRate": 366,
+    "localRate": 366,
+    "localCurrency": "USD"
   },
   "2356": {
     "perks": [
@@ -3415,7 +3421,10 @@
     ],
     "amenities": [
       "breakfast"
-    ]
+    ],
+    "startingRate": 470,
+    "localRate": 435,
+    "localCurrency": "EUR"
   },
   "2525": {
     "perks": [
@@ -5335,7 +5344,10 @@
     ],
     "amenities": [
       "breakfast"
-    ]
+    ],
+    "startingRate": 212,
+    "localRate": 212,
+    "localCurrency": "USD"
   },
   "3373": {
     "perks": [
@@ -5861,7 +5873,10 @@
     ],
     "amenities": [
       "breakfast"
-    ]
+    ],
+    "startingRate": 1495,
+    "localRate": 1495,
+    "localCurrency": "USD"
   },
   "3593": {
     "perks": [
@@ -8104,7 +8119,10 @@
     ],
     "amenities": [
       "breakfast"
-    ]
+    ],
+    "startingRate": 629,
+    "localRate": 582,
+    "localCurrency": "EUR"
   },
   "4387": {
     "perks": [
@@ -9209,7 +9227,10 @@
     ],
     "amenities": [
       "breakfast"
-    ]
+    ],
+    "startingRate": 208,
+    "localRate": 764,
+    "localCurrency": "AED"
   },
   "4988": {
     "perks": [
@@ -11120,7 +11141,10 @@
     ],
     "amenities": [
       "breakfast"
-    ]
+    ],
+    "startingRate": 1050,
+    "localRate": 1050,
+    "localCurrency": "USD"
   },
   "6756": {
     "perks": [
@@ -12428,7 +12452,10 @@
     ],
     "amenities": [
       "breakfast"
-    ]
+    ],
+    "startingRate": 1778,
+    "localRate": 1400,
+    "localCurrency": "GBP"
   },
   "7131": {
     "perks": [
@@ -12460,7 +12487,10 @@
     ],
     "amenities": [
       "breakfast"
-    ]
+    ],
+    "startingRate": 2762,
+    "localRate": 2175,
+    "localCurrency": "GBP"
   },
   "7150": {
     "perks": [
@@ -12562,6 +12592,9 @@
     ],
     "amenities": [
       "breakfast"
-    ]
+    ],
+    "startingRate": 613,
+    "localRate": 483,
+    "localCurrency": "GBP"
   }
 }

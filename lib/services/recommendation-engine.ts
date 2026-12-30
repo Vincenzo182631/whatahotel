@@ -76,7 +76,10 @@ function scoreHotel(hotel: Hotel, c: SearchCriteria) {
   }
 
   // Budget fit
-  if (c.budgetMax) {
+  if (c.budgetMax && !hotel.startingRate) {
+    // No known rate ("Rate on request"): can't claim it fits the budget.
+    score += 3;
+  } else if (c.budgetMax) {
     if (hotel.startingRate <= c.budgetMax) {
       score += 16;
       tags.push("within budget");
@@ -197,9 +200,10 @@ export const recommendationService: RecommendationService = {
           rank: 0, // assigned after sorting
           matchTags: tags,
           reason: generateReason(hotel, criteria, matchedAmenities),
-          estimatedTotal: criteria.nights
-            ? hotel.startingRate * criteria.nights
-            : undefined,
+          estimatedTotal:
+            criteria.nights && hotel.startingRate > 0
+              ? hotel.startingRate * criteria.nights
+              : undefined,
         };
         return rec;
       })
@@ -237,7 +241,7 @@ export function buildComparison(hotels: Hotel[]): HotelComparison {
   );
 
   const rows: ComparisonRow[] = [
-    { label: "Starting rate / night", values: hotels.map((h) => (h.startingRate ? `$${h.startingRate.toLocaleString()}` : "On request")) },
+    { label: "Starting rate / night", values: hotels.map((h) => (h.startingRate ? `$${h.startingRate.toLocaleString()}` : "Rate on request")) },
     { label: "Brand / collection", values: hotels.map((h) => h.brand || "Independent") },
     { label: "Star rating", values: hotels.map((h) => "★".repeat(h.starRating)) },
     { label: "Guest rating", values: hotels.map((h) => (h.rating > 0 ? `${h.rating} (${h.reviewCount.toLocaleString()} reviews)` : "–")) },
