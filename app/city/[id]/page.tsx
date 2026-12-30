@@ -56,7 +56,8 @@ export default async function CityPage({ params }: Params) {
   const all = await hotelDetailsService.getAllHotels();
   const hotels = all
     .filter((h) => h.destinationKey === id)
-    .sort((a, b) => a.startingRate - b.startingRate); // price low → high
+    // Price low → high; hotels with no known rate ("Rate on request") go last.
+    .sort((a, b) => (a.startingRate || Infinity) - (b.startingRate || Infinity));
   if (hotels.length === 0) notFound();
   const comparisons = cityPairs(id);
 

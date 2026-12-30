@@ -22,10 +22,11 @@ async function searchMock(params: HotelSearchParams): Promise<Hotel[]> {
 
   if (params.budgetMax) {
     // Keep hotels within ~25% above budget — an advisor stretches a little.
-    results = results.filter((h) => h.startingRate <= params.budgetMax! * 1.25);
+    // A hotel with no known rate ("Rate on request") stays in: it may fit.
+    results = results.filter((h) => !h.startingRate || h.startingRate <= params.budgetMax! * 1.25);
   }
   if (params.budgetMin) {
-    results = results.filter((h) => h.startingRate >= params.budgetMin! * 0.85);
+    results = results.filter((h) => !h.startingRate || h.startingRate >= params.budgetMin! * 0.85);
   }
   return results;
 }

@@ -59,18 +59,6 @@ function usd(amountStr, currency, fallback) {
   return Math.round(a * FX[currency]);
 }
 
-// city medians for missing prices
-const byCity = {};
-for (const h of all) {
-  const a = usd(h.entryPrice, h.currency);
-  if (a) (byCity[h.city] ||= []).push(a);
-}
-const median = {};
-for (const [c, arr] of Object.entries(byCity)) {
-  arr.sort((x, y) => x - y);
-  median[c] = arr[Math.floor(arr.length / 2)];
-}
-
 const seen = new Set();
 const hotels = [];
 for (const h of all) {
@@ -80,7 +68,10 @@ for (const h of all) {
   if (seen.has(id)) id = id + "-" + h.hotelID;
   seen.add(id);
   const brand = brandOf(h.name);
-  const rate = usd(h.entryPrice, h.currency, median[h.city] || 0);
+  // No directory price → 0, shown as "Rate on request". (It used to borrow the
+  // city median, which put an invented "typical" price on those hotels.) A rate
+  // found later by scripts/refresh-missing-rates.mjs is applied by mock-data.ts.
+  const rate = usd(h.entryPrice, h.currency);
   const gallery = (h.images || []).filter((u) => u && u !== h.thumbnail).slice(0, 24);
   const image = h.thumbnail || (h.images || [])[0] || "";
   hotels.push({

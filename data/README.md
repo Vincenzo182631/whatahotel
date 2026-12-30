@@ -66,3 +66,14 @@ the sitemap to list each one at `/stay/<id>`. Built by
 `sitemap-hotels.xml` and keeps only hotels whose page is live (that sitemap
 still lists retired hotels whose pages return 404). Re-run it when hotels are
 added on whatahotel.com.
+
+## Missing starting rates (`scripts/refresh-missing-rates.mjs`)
+
+Hotels with no directory price used to borrow their city's median rate. Now
+`node scripts/refresh-missing-rates.mjs` retries them first: live rates for 6
+sample stays (1 to 6 months out) from the site's `/api/rates` (the official
+WhataHotel! data feed), falling back to the whatahotel.com rates page, in two
+rounds. The lowest rate found goes into `hotel-enrichment.json`. A hotel with
+no rate after every attempt has a starting rate of 0 and shows "Rate on
+request". In Dec 2026 this found rates for 11 of 20 hotels; 9 remain on
+request.
