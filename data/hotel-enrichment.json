@@ -2070,41 +2070,6 @@
     "localRate": 798,
     "localCurrency": "AED"
   },
-  "1920": {
-    "perks": [
-      {
-        "id": "perk-1",
-        "label": "A Room Category Upgrade",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-2",
-        "label": "Complimentary Continental Breakfast x 2 Daily",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-3",
-        "label": "A $100 Hotel Credit",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-4",
-        "label": "Free WiFi",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-5",
-        "label": "Late Check-Out, Subj to Avails upon Request",
-        "detail": "Complimentary with your WhataHotel booking"
-      }
-    ],
-    "amenities": [
-      "breakfast"
-    ],
-    "startingRate": 1130,
-    "localRate": 1130,
-    "localCurrency": "USD"
-  },
   "1944": {
     "perks": [
       {
@@ -3831,41 +3796,6 @@
     "localRate": 4611,
     "localCurrency": "AED"
   },
-  "2745": {
-    "perks": [
-      {
-        "id": "perk-1",
-        "label": "A Room Category Upgrade subject to availability at Check-In",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-2",
-        "label": "Complimentary Breakfast x 2 Daily (Specific Breakfast Type & Hotel Restaurants may apply.)",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-3",
-        "label": "A $75 Hotel Credit",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-4",
-        "label": "Free WiFi",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-5",
-        "label": "Late Check-Out, subj to avails upon Request",
-        "detail": "Complimentary with your WhataHotel booking"
-      }
-    ],
-    "amenities": [
-      "breakfast"
-    ],
-    "startingRate": 882,
-    "localRate": 882,
-    "localCurrency": "USD"
-  },
   "2750": {
     "perks": [
       {
@@ -4040,41 +3970,6 @@
     "startingRate": 744,
     "localRate": 586,
     "localCurrency": "GBP"
-  },
-  "2791": {
-    "perks": [
-      {
-        "id": "perk-1",
-        "label": "A Room Category Upgrade subject to availability at Check-In",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-2",
-        "label": "Continental Breakfast x 2 Daily",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-3",
-        "label": "A $100 Hotel Credit",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-4",
-        "label": "Free Basic WiFi",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-5",
-        "label": "Late Check-Out, subj to avails upon Request",
-        "detail": "Complimentary with your WhataHotel booking"
-      }
-    ],
-    "amenities": [
-      "breakfast"
-    ],
-    "startingRate": 1365,
-    "localRate": 1365,
-    "localCurrency": "USD"
   },
   "2801": {
     "perks": [
@@ -5652,10 +5547,6 @@
     "localRate": 195,
     "localCurrency": "USD"
   },
-  "3403": {
-    "perks": [],
-    "amenities": []
-  },
   "3404": {
     "perks": [
       {
@@ -6286,6 +6177,41 @@
     "startingRate": 435,
     "localRate": 1600,
     "localCurrency": "AED"
+  },
+  "3747": {
+    "perks": [
+      {
+        "id": "perk-1",
+        "label": "A Room Category Upgrade subject to availability at Check-In",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-2",
+        "label": "Complimentary Continental Breakfast x 2 Daily",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-3",
+        "label": "A Curated Welcome Amenity",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-4",
+        "label": "Free WiFi",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-5",
+        "label": "Late Check-Out, subj. to avails on a specific request only",
+        "detail": "Complimentary with your WhataHotel booking"
+      }
+    ],
+    "amenities": [
+      "breakfast"
+    ],
+    "startingRate": 489,
+    "localRate": 489,
+    "localCurrency": "USD"
   },
   "3757": {
     "perks": [
@@ -7176,36 +7102,6 @@
     "amenities": [
       "breakfast"
     ]
-  },
-  "4030": {
-    "perks": [
-      {
-        "id": "perk-1",
-        "label": "A Room Category Upgrade Subject to Availability at Check-In",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-2",
-        "label": "Bottled Water and Fresh Fruit/Snacks in Room Upon Arrival",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-3",
-        "label": "A $50 Value Added Amenity",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-4",
-        "label": "Free Internet Access",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-5",
-        "label": "Late Check-Out, subj to avails. upon Request",
-        "detail": "Complimentary with your WhataHotel booking"
-      }
-    ],
-    "amenities": []
   },
   "4033": {
     "perks": [
@@ -8839,36 +8735,6 @@
     "localRate": 700,
     "localCurrency": "AED"
   },
-  "4779": {
-    "perks": [
-      {
-        "id": "perk-1",
-        "label": "A Room Category Upgrade Subject to Availability at Check-In",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-2",
-        "label": "Bottled Water and Fresh Fruit/Snacks in Room Upon Arrival",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-3",
-        "label": "A $50 Value Added Amenity",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-4",
-        "label": "Free Internet Access",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-5",
-        "label": "Late Check-Out, subj to avails. upon Request",
-        "detail": "Complimentary with your WhataHotel booking"
-      }
-    ],
-    "amenities": []
-  },
   "4840": {
     "perks": [
       {
@@ -10242,10 +10108,6 @@
     "localRate": 837,
     "localCurrency": "EUR"
   },
-  "6310": {
-    "perks": [],
-    "amenities": []
-  },
   "6316": {
     "perks": [
       {
@@ -10695,103 +10557,6 @@
     "startingRate": 667,
     "localRate": 667,
     "localCurrency": "USD"
-  },
-  "6494": {
-    "perks": [
-      {
-        "id": "perk-1",
-        "label": "A Room Category Upgrade if Available at Check-In",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-2",
-        "label": "A Daily Credit of $50 for Breakfast",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-3",
-        "label": "A $100 F & B Credit",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-4",
-        "label": "Free Wi-Fi",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-5",
-        "label": "Late check-out, based on availability",
-        "detail": "Complimentary with your WhataHotel booking"
-      }
-    ],
-    "amenities": [
-      "breakfast"
-    ],
-    "startingRate": 1458,
-    "localRate": 1458,
-    "localCurrency": "USD"
-  },
-  "6495": {
-    "perks": [
-      {
-        "id": "perk-1",
-        "label": "a Daily Credit of $60 Towards Breakfast",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-2",
-        "label": "A $100 F & B Credit",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-3",
-        "label": "Free Wi-Fi",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-4",
-        "label": "Late check-out, based on availability",
-        "detail": "Complimentary with your WhataHotel booking"
-      }
-    ],
-    "amenities": [
-      "breakfast"
-    ],
-    "startingRate": 1253,
-    "localRate": 1253,
-    "localCurrency": "USD"
-  },
-  "6500": {
-    "perks": [
-      {
-        "id": "perk-1",
-        "label": "A Room Category Upgrade if Available at Check-In",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-2",
-        "label": "Complimentary Daily Breakfast for Two",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-3",
-        "label": "A GBP80 F & B Credit Credit",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-4",
-        "label": "Free Wi-Fi",
-        "detail": "Complimentary with your WhataHotel booking"
-      },
-      {
-        "id": "perk-5",
-        "label": "Late check-out, based on availability",
-        "detail": "Complimentary with your WhataHotel booking"
-      }
-    ],
-    "amenities": [
-      "breakfast"
-    ]
   },
   "6502": {
     "perks": [
@@ -11325,40 +11090,37 @@
     "localRate": 1650,
     "localCurrency": "USD"
   },
-  "6734": {
+  "6749": {
     "perks": [
       {
         "id": "perk-1",
-        "label": "A Room Category Upgrade if available at Check-in",
+        "label": "A Room Category Upgrade at time of Check-in, sub. to avails",
         "detail": "Complimentary with your WhataHotel booking"
       },
       {
         "id": "perk-2",
-        "label": "Full Breakfast x 2 Daily",
+        "label": "Breakfast for 2 Daily",
         "detail": "Complimentary with your WhataHotel booking"
       },
       {
         "id": "perk-3",
-        "label": "A $100 Food & Beverage Credit",
+        "label": "A $100 Hotel Credit",
         "detail": "Complimentary with your WhataHotel booking"
       },
       {
         "id": "perk-4",
-        "label": "Free WiFi",
+        "label": "Free Wifi Unlimited Devices",
         "detail": "Complimentary with your WhataHotel booking"
       },
       {
         "id": "perk-5",
-        "label": "Late Check-out, subj to avails",
+        "label": "Late Check-Out at 2pm, subj to avails. on request",
         "detail": "Complimentary with your WhataHotel booking"
       }
     ],
     "amenities": [
       "breakfast"
-    ],
-    "startingRate": 876,
-    "localRate": 690,
-    "localCurrency": "GBP"
+    ]
   },
   "6756": {
     "perks": [
@@ -12635,5 +12397,171 @@
     "startingRate": 925,
     "localRate": 925,
     "localCurrency": "USD"
+  },
+  "7104": {
+    "perks": [
+      {
+        "id": "perk-1",
+        "label": "A Room Category Upgrade subject to availability at Check-In",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-2",
+        "label": "Complimentary Breakfast x 2 Daily",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-3",
+        "label": "A $100 Hotel Credit",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-4",
+        "label": "Free Basic WiFi",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-5",
+        "label": "Late Check-Out, subj to avails upon Request",
+        "detail": "Complimentary with your WhataHotel booking"
+      }
+    ],
+    "amenities": [
+      "breakfast"
+    ]
+  },
+  "7131": {
+    "perks": [
+      {
+        "id": "perk-1",
+        "label": "A Room Category Upgrade if Available at Check-In",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-2",
+        "label": "Complimentary Daily Breakfast for Two",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-3",
+        "label": "A $100 Hotel Credit",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-4",
+        "label": "Free Wi-Fi",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-5",
+        "label": "Late check-out, based on availability",
+        "detail": "Complimentary with your WhataHotel booking"
+      }
+    ],
+    "amenities": [
+      "breakfast"
+    ]
+  },
+  "7150": {
+    "perks": [
+      {
+        "id": "perk-1",
+        "label": "A Room Category Upgrade if Available at Check-In",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-2",
+        "label": "Complimentary Daily Breakfast for Two",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-3",
+        "label": "A $25 Hotel Credit",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-4",
+        "label": "Free Wi-Fi",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-5",
+        "label": "Late check-out, based on availability",
+        "detail": "Complimentary with your WhataHotel booking"
+      }
+    ],
+    "amenities": [
+      "breakfast"
+    ],
+    "startingRate": 373,
+    "localRate": 373,
+    "localCurrency": "USD"
+  },
+  "7154": {
+    "perks": [
+      {
+        "id": "perk-1",
+        "label": "A Room Category Upgrade if Available at Check-In",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-2",
+        "label": "Complimentary Daily Breakfast for Two",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-3",
+        "label": "A Special Welcome Amenity",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-4",
+        "label": "Free Wi-Fi",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-5",
+        "label": "Late check-out, based on availability",
+        "detail": "Complimentary with your WhataHotel booking"
+      }
+    ],
+    "amenities": [
+      "breakfast"
+    ],
+    "startingRate": 409,
+    "localRate": 61000,
+    "localCurrency": "JPY"
+  },
+  "7169": {
+    "perks": [
+      {
+        "id": "perk-1",
+        "label": "A Room Category Upgrade if Available at Check-In",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-2",
+        "label": "Complimentary Daily Breakfast for Two",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-3",
+        "label": "A $100 Hotel Credit",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-4",
+        "label": "Free Wi-Fi",
+        "detail": "Complimentary with your WhataHotel booking"
+      },
+      {
+        "id": "perk-5",
+        "label": "Late check-out, based on availability",
+        "detail": "Complimentary with your WhataHotel booking"
+      }
+    ],
+    "amenities": [
+      "breakfast"
+    ]
   }
 }

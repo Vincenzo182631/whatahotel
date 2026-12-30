@@ -1,7 +1,7 @@
 /**
  * Inventory source.
  *
- * Base catalogue = the real WhataHotel directory (370 hotels), generated into
+ * Base catalogue = the real WhataHotel directory (366 hotels), generated into
  * `hotels-generated.ts`. Two enrichment overlays are applied when present:
  *  • `data/hotel-enrichment.json` — real advisor perks, derived amenities and a
  *    refreshed entry rate scraped from the source (`scripts/enrich-rates-perks.mjs`).

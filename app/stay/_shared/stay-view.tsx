@@ -17,6 +17,7 @@ import { stayMetaDescription } from "@/lib/seo/hotel-description";
 import { resolveDestination, DESTINATIONS } from "@/lib/services/mock-data";
 import { getCatalogueHotelBySourceId, relatedPairs } from "@/lib/seo/comparisons";
 import { formatCurrency } from "@/lib/utils";
+import hotelIndex from "@/data/whatahotel-hotel-index.json";
 import type { Hotel } from "@/lib/services/types";
 
 
@@ -30,7 +31,7 @@ const hotelInfoFor = cache((name: string, city: string) => getHotelInfo(name, ci
  */
 const resolveHotel = cache(async (id: string): Promise<LiveHotelFull | null> => {
   const live = await getLiveHotel(id);
-  const fallback = catalogueFallback(id);
+  const fallback = catalogueFallback(id) ?? indexFallback(id);
   if (live && !live.name.trim() && fallback) return { ...live, name: fallback.name };
   const hotel = live ?? fallback;
   return hotel && hotel.name.trim() ? hotel : null;
@@ -50,6 +51,37 @@ export async function stayMetadata(id: string): Promise<Metadata> {
     alternates: { canonical: url },
     openGraph: { title, description, url, type: "website", images: hotel.image ? [hotel.image] : undefined },
     twitter: { title, description },
+  };
+}
+
+type IndexHotel = { id: string; name: string; city: string; country: string; image?: string };
+const INDEX = new Map((hotelIndex.hotels as IndexHotel[]).map((h) => [h.id, h]));
+const regionName = (code: string) => {
+  try {
+    return (code && new Intl.DisplayNames(["en"], { type: "region" }).of(code)) || code;
+  } catch {
+    return code;
+  }
+};
+
+/**
+ * A hotel whatahotel.com shows but the live data source returns nothing for
+ * (about 1 in 100, e.g. St. Regis Le Morne): render it from the checked hotel
+ * index (name, location, main photo) with its whatahotel.com booking link,
+ * rather than an error page.
+ */
+function indexFallback(sourceId: string): LiveHotelFull | null {
+  const h = INDEX.get(sourceId);
+  if (!h) return null;
+  return {
+    sourceHotelId: sourceId,
+    name: h.name,
+    city: h.city,
+    country: regionName(h.country),
+    image: h.image ?? "",
+    gallery: [],
+    perks: [],
+    bookingUrl: `https://www.whatahotel.com/booking/showRates.cfm?hotelID=${sourceId}`,
   };
 }
 
